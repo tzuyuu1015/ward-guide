@@ -12,23 +12,24 @@ function steps(room,to,nm=n=>n){const{r,t,name,L}=find(room,to),{p,face}=walk(ro
    if(i>1&&D(a,b)>14)o.push({d:d+10,a:'直',s:pass.length?`直走，經過 ${pass.length>3?`${nm(pass[0].n)} 到 ${nm(pass[pass.length-1].n)}`:pass.map(q=>nm(q.n)).join('、')} 房`:'直走'});d+=D(a,b)}
   if(i&&i<all.length-1){const s=side(all[i-1],all[i],all[i+1]);
    if(i==p.length-1)o.push({d:d-14,a:s||'直',s:s?`${name}在${s}手邊`:`${name}就在前面`,end:1});
-   else if(s)o.push({d:Math.max(0,d-14),a:s,s:i==1?`出房門，${s}轉`:lob(t,all[i],s)||`${s}轉`})}
+   else if(s)o.push({d:Math.max(0,d-14),a:s,s:i==1?`出房門，${s}轉`:lob(t,all[i],s,nm)||`${s}轉`})}
   if(!i)o.push({d:0,a:'直',s:'走出房門',go:1})}
  if(o[1]&&/^出房門/.test(o[1].s)){o[1].d=0;o.shift()}
  for(let i=o.length-1;i>0;i--)if(o[i].s=='直走'){if(!o[i-1].end&&o[i-1].a!='直')o[i-1].s+=/通道$/.test(o[i-1].s)?'':'，直走';o.splice(i,1)}
  return o}
-function lob(t,q,s){if(!t.say)return'';if(q[1]>=190&&q[1]<=200&&q[0]<500)return'左轉，走進門廳';if(q[0]==157&&q[1]==453)return s+'轉，走進 1417 房旁的通道';if(q[0]==111&&q[1]==453)return'左轉，進門';if(q[0]>540&&q[1]==195)return'左轉，過門';if(q[0]>540&&q[1]==548)return'右轉，過門';return''}
+function lob(t,q,s,nm){if(!t.say)return'';if(q[1]>=190&&q[1]<=200&&q[0]<500)return'左轉，走進門廳';if(q[0]==157&&q[1]==453)return s+'轉，走進 '+nm(17)+' 房旁的通道';if(q[0]==111&&q[1]==453)return'左轉，進門';if(q[0]>540&&q[1]==195)return'左轉，過門';if(q[0]>540&&q[1]==548)return'右轉，過門';return''}
 const len=p=>W.len(p);
 const at=(p,d)=>{for(let i=1;i<p.length;i++){const l=D(p[i-1],p[i]);if(d<=l||i==p.length-1){const k=Math.min(1,l?d/l:1);return[p[i-1][0]+(p[i][0]-p[i-1][0])*k,p[i-1][1]+(p[i][1]-p[i-1][1])*k]}d-=l}return p[0]};
+const ROW=(r,ps)=>W.rooms.filter(q=>q.n!=r.n&&q.out.join()==r.out.join()&&Math.abs(r.out[0]?q.x-r.x:q.y-r.y)<20&&new RegExp('(^|\\D)'+q.n+'(\\D|$)').test(ps)).length;
 function mini(room,to,nm=n=>n,me){const{r,t,name,L}=find(room,to),{p,face}=walk(room,to),[ox,oy]=r.out,T=(x,y)=>[-oy*x+ox*y,-(ox*x+oy*y)];
  const B=(b,f,e='')=>{const a=T(b[0],b[1]),c=T(b[0]+b[2],b[1]+b[3]);return`<rect x="${Math.min(a[0],c[0])}" y="${Math.min(a[1],c[1])}" width="${Math.abs(a[0]-c[0])}" height="${Math.abs(a[1]-c[1])}" fill="${f}" ${e}/>`};
- const all=[...p,face].map(q=>T(...q)),rc=T(r.x+r.w/2,r.y+r.h/2);let xs=[...all.map(q=>q[0]),rc[0]],ys=[...all.map(q=>q[1]),rc[1]];let x=Math.min(...xs)-75,X=Math.max(...xs)+75,y=Math.min(...ys)-46,Y=Math.max(...ys)+38,w=X-x,h=Y-y;if(h<w*.7){y-=(w*.7-h)/2;h=w*.7}if(w<h*.8){x-=(h*.8-w)/2;w=h*.8}
+ const all=[...p,face].map(q=>T(...q)),rc=T(r.x+r.w/2,r.y+r.h/2);let xs=[...all.map(q=>q[0]),rc[0]],ys=[...all.map(q=>q[1]),rc[1]];let x=Math.min(...xs)-75,X=Math.max(...xs)+75,y=Math.min(...ys)-46,Y=Math.max(...ys)+38,w=X-x,h=Y-y;{const q=Math.max(0,h-200)*.3;y-=q;h+=q}if(h<w*.7){y-=(w*.7-h)/2;h=w*.7}if(w<h*.8){x-=(h*.8-w)/2;w=h*.8}
  const z=Math.max(w,h*1.9)/24,tx=(a,b,s,f,k=1)=>`<text x="${a}" y="${b+z*k*.36}" text-anchor="middle" font-size="${z*k}" font-weight="400" fill="${f}">${esc(s)}</text>`;
  const seen=a=>a[0]>x+12&&a[0]<x+w-12&&a[1]>y+8&&a[1]<y+h-8;const N='#e4e7e7',C=col(to);let s=B([10,20,622,680],'#fff');
  for(const b of [[175,188,117,180],[317,188,166,180],[175,397,117,137],[317,397,71,137],[128,464,22,119]])s+=B(b,N,'');
  for(const l of [...W.lifts,...W.stairs])s+=B(l.r,N,'');
- const ps=steps(room,to).map(o=>({s:o.s.replace('1417','17')})).map(o=>o.s).join();
- const FS=z>25?1:1.25,RY=Math.min(rc[1],y+h-z*FS*.6),GP=Math.max(0,(String(nm(room)).length*.58+.3)*z*FS-Math.min(r.w,r.h))/2;let LB='';for(const q of W.rooms){s+=B([q.x,q.y,q.single?74:q.w,q.h],q.n==room?'#f6d9ae':N,' stroke="#fff" stroke-width="3"');const w2=(q.single?74:q.w)/2,h2=q.h/2,c0=T(q.x+w2,q.y+h2),lim=z*FS*1.25+2-Math.max(0,h*1.9-w)/2,c=[Math.max(x+lim,Math.min(x+w-lim,c0[0])),c0[1]],hh=r.out[0]?w2:h2,ww=r.out[0]?h2:w2,row=q.out.join()==r.out.join()&&Math.abs(c[1]-RY)<hh;if(q.n!=room&&Math.abs(c[0]-c0[0])<ww&&c[1]>y+4&&c[1]<y+h+(row?40:-4)&&new RegExp('(^|\\D)'+q.n+'(\\D|$)').test(ps))LB+=tx(row?c[0]+Math.sign(c[0]-rc[0])*GP*(Math.abs(c[0]-rc[0])<ww*2.2?1:3):c[0],row?RY:c[1],nm(q.n),'#1c2b2d',FS)}s+=LB;
+ const ps=steps(room,to).map(o=>({s:o.s})).map(o=>o.s).join();
+ const near=ROW(r,ps),FS=near>1?Math.min(1.25,(Math.min(r.w,r.h)-5)/z/(String(nm(room)).length*.56)):z>25?1:1.25,RY=Math.min(rc[1],y+h-z*FS*.6),GP=near>1?0:Math.max(0,(String(nm(room)).length*.58+.3)*z*FS-Math.min(r.w,r.h))/2;let LB='';for(const q of W.rooms){s+=B([q.x,q.y,q.single?74:q.w,q.h],q.n==room?'#f6d9ae':N,' stroke="#fff" stroke-width="3"');const w2=(q.single?74:q.w)/2,h2=q.h/2,c0=T(q.x+w2,q.y+h2),lim=z*FS*1.25+2-Math.max(0,h*1.9-w)/2,c=[Math.max(x+lim,Math.min(x+w-lim,c0[0])),c0[1]],hh=r.out[0]?w2:h2,ww=r.out[0]?h2:w2,row=q.out.join()==r.out.join()&&Math.abs(c[1]-RY)<hh;if(q.n!=room&&Math.abs(c[0]-c0[0])<ww&&c[1]>y+4&&c[1]<y+h+(row?40:-4)&&new RegExp('(^|\\D)'+q.n+'(\\D|$)').test(ps))LB+=tx(row?c[0]+Math.sign(c[0]-rc[0])*GP*(Math.abs(c[0]-rc[0])<ww*2.2?1:3):c[0],row?RY:c[1],nm(q.n),'#1c2b2d',FS)}s+=LB;
  const pl=W.places.find(q=>q.id==to);if(pl)s+=B(pl.r,'#cfe7e7');
  const pp=[...p,face].map(q=>T(...q)),str=pp.map(q=>q.map(v=>v.toFixed(1)).join()).join(' ');
  s+=`<polyline points="${str}" fill="none" stroke="${C}" stroke-width="${z*.42}" stroke-linejoin="miter"/>`;
