@@ -1,30 +1,36 @@
 <!DOCTYPE html><html lang="zh-Hant-TW"><head><meta charset="utf-8"><title>1419 房病房導覽</title>
-<meta name="description" content="1419 房病房環境導覽">
+<meta name="description" content="1419 房病房環境導覽與住院須知">
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <style>
-@font-face{font-family:WardSerif;src:url(serif-sub.woff2) format("woff2");font-display:swap}
+@font-face{font-family:WardSerif;src:url(serif-sub.woff2?v=2) format("woff2");font-display:swap}
 *{box-sizing:border-box;min-width:0;-webkit-user-select:none;user-select:none}html,body{height:100%}
 body{margin:0;background:#fff;color-scheme:light;color:#111;font:17px/1.4 WardSerif,"Noto Serif TC","Songti TC",PMingLiU,serif;display:grid;place-items:center;overflow-x:clip}
 #s{width:100%;height:100vh;height:100dvh;min-height:580px;display:flex;flex-direction:column;overflow:hidden;background:#fff}
 @media(min-width:600px){body{background:#d9dddd}#s{width:auto;aspect-ratio:9/16;height:max(580px,100dvh)}}
-.logo{display:flex;align-items:center;justify-content:space-between;padding:10px 16px 8px;border-bottom:1px solid #c9cfcf}.logo img{display:block}.logo img:first-child{height:38px}.logo img:last-child{height:56px}
+.logo{flex:none;display:flex;align-items:center;justify-content:space-between;padding:10px 16px 8px;border-bottom:1px solid #c9cfcf}.logo img{display:block}.logo img:first-child{height:38px}.logo img:last-child{height:56px}
 .t{display:flex;align-items:center;padding:4px 6px 0 14px}h1{margin:0;padding-right:10px;border-right:2px solid #111;font-size:clamp(17px,4.9vw,20px);line-height:1.25;font-weight:400;white-space:nowrap}
 @media(min-width:600px){h1{font-size:19px}nav button{font-size:17px!important}}
 button{font:inherit;border:0;background:none;color:#111;cursor:pointer;min-height:48px;padding:0;border-radius:0}button:focus-visible{outline:3px solid #111;outline-offset:-3px}
 nav{display:flex;flex:1;padding-left:4px}nav button:focus-visible{outline:0;background:#f6e6e4}nav button{flex:1 1 auto;font-size:clamp(15.5px,4.4vw,18px);white-space:nowrap;border-bottom:5px solid transparent;padding-top:5px}nav button[aria-pressed=true]{color:#cc170f;border-color:#cc170f;}
 .v{position:relative;flex:2.3 1 0;min-height:240px;overflow:hidden;background:#f3f5f5}canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 #now{position:absolute;inset:auto 0 0 0;background:#111111c4;color:#fff}.row{display:flex}.row button{flex:1;display:flex;flex-direction:column;align-items:center;font-size:17px;line-height:1.25;color:#e2e2e2;padding:5px 2px 4px;border-top:5px solid transparent}.row svg{width:32px;height:32px;padding:3px}.row [aria-current]{color:#fff;border-color:#f2a540}.row [aria-current] path{stroke:#f2a540}.row button:focus-visible{outline-color:#fff}#say{position:absolute;inset:auto 0 74px 0;margin:0;padding:0 10px;text-align:center;color:#111;font-size:28px;line-height:1.25;text-shadow:1.5px 0px 0 #fff,-1.5px 0px 0 #fff,0px 1.5px 0 #fff,0px -1.5px 0 #fff,1.1px 1.1px 0 #fff,-1.1px 1.1px 0 #fff,1.1px -1.1px 0 #fff,-1.1px -1.1px 0 #fff}
-#map{position:relative;flex:1 1 0;min-height:120px}#map svg{position:absolute;inset:0;display:block;width:100%;height:100%}
+#map{position:relative;flex:1 1 0;min-height:108px}#map svg{position:absolute;inset:0;display:block;width:100%;height:100%}
 .c{display:flex;border-top:2px solid #111;margin-top:6px;padding-bottom:env(safe-area-inset-bottom)}.c button{flex:1;min-height:48px;font-size:18px}.c button+button{border-left:1px solid #111}.c #play{color:#cc170f;}.c button:disabled{color:#8c9494;cursor:default}
 .still .c{display:none}
+#note{container-type:inline-size;flex:none;display:flex;align-items:center;gap:10px;padding:6px 14px 0 0;min-height:100px}ul{margin:0;padding:0;list-style:none}li{font-size:15.5px;line-height:1.4;word-break:keep-all;overflow-wrap:anywhere}li b{white-space:nowrap;font-weight:400;color:#cc170f}ol{flex:1;margin:0;padding:0;list-style:none;counter-reset:n}ol li{counter-increment:n;padding-left:1.25em;position:relative}ol li:before{content:counter(n) '.';position:absolute;left:0}
+#more{flex:none;width:17.5cqw;margin:4px 0 4px 8px;padding:5px 0;border:9px solid transparent;border-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22120%22%20height%3D%22120%22%20viewBox%3D%220%200%2040%2040%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23111%22%20stroke-width%3D%221%22%3E%3Cpath%20d%3D%22M10%206.5A5%205%200%200%201%2020%206.5A5%205%200%200%201%2030%206.5A4%204%200%201%201%2033.5%2010A5%205%200%200%201%2033.5%2020A5%205%200%200%201%2033.5%2030A4%204%200%201%201%2030%2033.5A5%205%200%200%201%2020%2033.5A5%205%200%200%201%2010%2033.5A4%204%200%201%201%206.5%2030A5%205%200%200%201%206.5%2020A5%205%200%200%201%206.5%2010A4%204%200%201%201%2010%206.5%22/%3E%3C/g%3E%3C/svg%3E") 30 / 9px round;font-size:max(15px,4.2cqw);line-height:1.35}#note li{font-size:max(14.5px,3.95cqw);line-height:1.36;padding-top:1px;padding-bottom:1px}#note li+li{border-top:1px solid #dde2e2}
+dialog{outline:0;border:0;padding:0;margin:0;width:100%;height:100%;max-width:none;max-height:none;background:#fff;color:#111}dialog[open]{display:flex;flex-direction:column}@media(min-width:600px){dialog{width:calc(max(580px,100dvh)*9/16);margin:0 auto}}
+.dh{display:flex;align-items:center;justify-content:space-between;border-bottom:2px solid #111;padding:6px 6px 6px 18px}.dh h2{margin:0;font-size:21px;font-weight:400}.dh button{padding:0 14px;font-size:18px}.db{flex:1;overflow:auto;padding:4px 18px 28px}.db h3{margin:22px 0 0;padding-bottom:5px;font-size:20px;font-weight:400;border-bottom:2px solid #111}.db li{font-size:17px;padding:7px 0 7px 1.4em;border-bottom:1px solid #dde2e2}.db p{font-size:15px;margin:16px 0 0}.db a{color:#1976c5;font-size:17px;display:block;width:fit-content;margin:6px 0 0 auto;padding:12px 0;text-underline-offset:4px;text-decoration-thickness:1px}
 </style></head><body><div id="s">
 <div class="logo"><img src="logo-mackay.png" width="192" height="38" alt="馬偕紀念醫院"><img src="logo-nursing.svg" width="60" height="56" alt="馬偕醫院護理部"></div>
 <div class="t"><h1>1419房</h1><nav id="go" aria-label="要去哪裡"></nav></div>
 <div class="v" id="v"><canvas id="cv" role="img" aria-label="從房門口走到目的地的模擬畫面"></canvas><p id="say"></p><div id="now"></div></div>
 <div id="map"></div>
+<div id="note"><button id="more">住院<br>須知</button><ol></ol></div>
 <div class="c"><button id="prev">上一步</button><button id="play">暫停</button><button id="next">下一步</button></div></div>
-<script src="three.min.js"></script><script src="ward.js"></script><script src="guide.js"></script>
+<dialog id="dlg" tabindex="-1" autofocus aria-labelledby="dt"><div class="dh"><h2 id="dt">台北馬偕 住院須知</h2><button id="cl">關閉</button></div><div class="db"></div></dialog>
+<script src="three.min.js"></script><script src="ward.js"></script><script src="notes.js?v=2"></script><script src="guide.js"></script>
 <script>{
 const $=i=>document.getElementById(i),G=GUIDE,R=19,nm=n=>1400+n;let to='wt',d=0,on=false,last=0,hold=0,ST=[],v3=null,tot=1,cs=-1;
 const ic=a=>`<svg viewBox="0 0 44 44" aria-hidden="true"><path d="${a=='直'?'M22 34V12M13 20L22 11L31 20':'M14 34V22Q14 17 19 17H32M25 9L33 17L25 25'}" ${a=='左'?'transform="matrix(-1 0 0 1 44 0)"':''} fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
@@ -36,7 +42,10 @@ function show(){if(v3)v3.go(d);let k=0;ST.forEach((s,i)=>{if(d>=s.d-.1)k=i});if(
 function stop(){on=false;$('play').textContent=d>=tot-.1?'再看一次':'開始走'}
 function start(){if(d>=tot-.1)d=0;on=true;hold=d<1?1.4:0;$('play').textContent='暫停';last=performance.now();requestAnimationFrame(tick)}
 function tick(n){if(!on)return;const s=Math.min(.1,Math.max(0,(n-last)/1000));last=n;if(hold>0)hold-=s;else d=Math.min(tot,d+s*20);show();if(d>=tot)stop();else requestAnimationFrame(tick)}
-function load(){const was=on;on=false;d=0;cs=-1;ST=G.steps(R,to,nm);if(v3){v3.set(R,to,nm);tot=v3.total}else tot=ST[ST.length-1].d+20;const m=G.mini(R,to,nm,0);$('map').innerHTML=`<svg viewBox="${m.box}" role="img" aria-label="1419 房到${WARD.esc(G.find(R,to).name)}的路線圖">${m.svg}</svg>`;document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t==to));show()}
+function load(){const was=on;on=false;d=0;cs=-1;ST=G.steps(R,to,nm);if(v3){v3.set(R,to,nm);tot=v3.total}else tot=ST[ST.length-1].d+20;const m=G.mini(R,to,nm,0);$('map').innerHTML=`<svg viewBox="${m.box}" role="img" aria-label="1419 房到${WARD.esc(G.find(R,to).name)}的路線圖">${m.svg}</svg>`;document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t==to));document.querySelector('#note ol').innerHTML=li(NOTES[to]);show()}
+const li=a=>a.map(o=>`<li>${WARD.esc(o).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>')}</li>`).join('');
+document.querySelector('.db').innerHTML=ROOM.map(g=>`<h3>${g.h}</h3><ol>${li(g.l)}</ol>`).join('')+'<a href="https://www.mmh.org.tw/webpage.php?id=106" target="_blank" rel="noopener">前往馬偕官方網站</a>';
+$('more').onclick=e=>{const m=e.detail>0;$('dlg').onclose=()=>m&&$('more').blur();stop();$('dlg').showModal();$('dlg').focus();document.querySelector('.db').scrollTop=0};$('cl').onclick=()=>$('dlg').close();
 const auto=()=>matchMedia('(prefers-reduced-motion:reduce)').matches||!v3?stop():setTimeout(start,30);
 $('go').innerHTML=[['ns','護理站'],['wt','配膳室'],['tr','汙物間'],['ln','被服室'],['lf','電梯']].map(t=>`<button data-t="${t[0]}">${t[1]}</button>`).join('');
 $('go').onclick=e=>{const b=e.target.closest('button');if(b){to=b.dataset.t;load();auto()}};$('play').onclick=()=>on?stop():start();
